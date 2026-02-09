@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Food Delivery App</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background-color: #f8f8f8;
+    }
+
+    header {
+      background-color:purple;
+      color: white;
+      padding: 15px;
+      text-align: center;
+      font-size: 24px;
+      font-weight: bold;
+    }
+
+    .container {
+      display: flex;
+      padding: 20px;
+      gap: 20px;
+    }
+
+    .food-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+      flex: 3;
+    }
+
+    .food-card {
+      background: white;
+      border-radius: 10px;
+      padding: 15px;
+      text-align: center;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      transition: transform 0.3s;
+    }
+
+    .food-card:hover {
+      transform: scale(1.05);
+    }
+
+    .food-card img {
+      width: 100%;
+      height: 140px;
+      object-fit: cover;
+      border-radius: 8px;
+    }
+
+    .food-card h3 {
+      margin: 10px 0 5px;
+    }
+
+    .food-card p {
+      margin: 5px 0;
+      font-weight: bold;
+    }
+
+    .food-card button {
+      background-color: orange;
+      border: none;
+      color: white;
+      padding: 10px 15px;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    .food-card button:hover {
+      background-color:green;
+    }
+
+    .cart {
+      flex: 1;
+      background: white;
+      padding: 15px;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      height: fit-content;
+    }
+
+    .cart h2 {
+      text-align: center;
+    }
+
+    .cart ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .cart li {
+      display: flex;
+      justify-content: space-between;
+      margin: 10px 0;
+    }
+
+    .total {
+      font-weight: bold;
+      text-align: center;
+      margin-top: 15px;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+<i>MANU Food Delivery App</i>
+</header>
+<!-- <p>contact No:+91 9988776655</p> -->
+
+<div class="container">
+
+  <div class="food-list">
+    <div class="food-card">
+    <img src="./egg biryani.jpg" />
+    <h3> Egg Biryani</h3>
+    <p>₹149</p>
+    <button onclick="addToCart('Egg Biryani',149)">Add to Cart</button>
+  </div>
+    <div class="food-card">
+    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRBtik0l0yUDiRacUZ0ZbNmS1OcGxspsn1TbQ&s" />
+    <h3> Chicken Biryani</h3>
+    <p>₹179</p>
+    <button onclick="addToCart('Chicken Biryani',179)">Add to Cart</button>
+  </div>
+  <div class="food-card">
+    <img src="./mutton biryani.jpg" />
+    <h3>Mutton Biryani</h3>
+    <p>₹289</p>
+    <button onclick="addToCart('Mutton Biryani',289)">Add to Cart</button>
+  </div>
+  <div class="food-card">
+    <img src="./fish biryani.jpg" />
+    <h3>Fish Biryani</h3>
+    <p>₹219</p>
+    <button onclick="addToCart('Fish Biryani',219)">Add to Cart</button>
+  </div>
+  <div class="food-card">
+    <img src="./veg biryani.jpg" />
+    <h3>veg Biryani</h3>
+    <p>₹99</p>
+    <button onclick="addToCart('veg Biryani',99)">Add to Cart</button>
+  </div>
+
+  <div class="food-card">
+    <img src="./curd rice.jpg" />
+    <h3>curd Rice</h3>
+    <p>₹79</p>
+    <button onclick="addToCart('curd Rice',79)">Add to Cart</button>
+  </div>
+  <div class="food-card">
+    <img src="./chicken manchuria.jpg" />
+    <h3>Chicken manchurian</h3>
+    <p>₹149</p>
+    <button onclick="addToCart('Chicken manchurian',149)">Add to Cart</button>
+  </div>
+
+  <div class="food-card">
+    <img src="./veg manchuria.jpg" />
+    <h3>Veg manchurian</h3>
+    <p>₹89</p>
+    <button onclick="addToCart('Veg manchurian',89)">Add to Cart</button>
+  </div>
+
+  <div class="food-card">
+    <img src="./chicken noodles.jpg">
+    <h3>Chicken Noodles</h3>
+    <p>₹149</p>
+    <button onclick="addToCart('chicken Noodles',149)">Add to Cart</button>
+  </div>
+
+    <div class="food-card">
+      <img src="./veg noodles.jpg" />
+      <h3>Burger</h3>
+      <p>₹99</p>
+      <button onclick="addToCart('veg Noodles',99)">Add to Cart</button>
+    </div>
+
+    <div class="food-card">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQMj5GJNXlQZgZYjrX7aDwuQWNMBvTTuAN1YA&s" />
+      <h3> Mashroom Pizza</h3>
+      <p>₹199</p>
+      <button onclick="addToCart('Mashroom Pizza',199)">Add to Cart</button>
+    </div>
+
+    <div class="food-card">
+      <img src="./corn pizza.jpg" />
+      <h3>Corn Pizza</h3>
+      <p>₹199</p>
+      <button onclick="addToCart('Corn Pizza',199)">Add to Cart</button>
+    </div>
+    <div class="food-card">
+      <img src="./chees     pizza.jpg" />
+      <h3>Cheese Pizza</h3>
+      <p>₹199</p>
+      <button onclick="addToCart('Cheese Pizza',199)">Add to Cart</button>
+    </div>
+    <div class="food-card">
+      <img src="./chicken pizza.jpg" />
+      <h3>Chicken Pizza</h3>
+      <p>₹249</p>
+      <button onclick="addToCart('chicken Pizza',249)">Add to Cart</button>
+    </div>
+    <div class="food-card">
+      <img src="./onion pizza.jpg" />
+      <h3>onion Pizza</h3>
+      <p>₹159</p>
+      <button onclick="addToCart('onion pizza',159)">Add to Cart</button>
+    </div>
+    <div class="food-card">
+      <img src="https://images.unsplash.com/photo-1525755662778-989d0524087e" />
+      <h3>Pasta</h3>
+      <p>₹129</p>
+      <button onclick="addToCart('Pasta',129)">Add to Cart</button>
+    </div>
+    <div class="food-card">
+      <img src="./gulab jam.jpg" />
+      <h3>Gulab Jam-3 pieces</h3>
+      <p>₹59</p>
+      <button onclick="addToCart('Gulab Jam',59)">Add to Cart</button>
+    </div>
+    <div class="food-card">
+      <img src="./rasagulla.jpg" />
+      <h3>Rasgulla 3-pieces</h3>
+      <p>₹59</p>
+      <button onclick="addToCart('Rasgulla',59)">Add to Cart</button>
+    </div>
+    <div class="food-card">
+      <img src="./venila.jpg" />
+      <h3>Venila Icecream</h3>
+      <p>₹49</p>
+      <button onclick="addToCart('Venila Icecream',49)">Add to Cart</button>
+    </div>
+    <div class="food-card">
+      <img src="./batterscroch.jpg" />
+      <h3>Butterscotch ice cream</h3>
+      <p>₹49</p>
+      <button onclick="addToCart('Butterscotch ice cream',49)">Add to Cart</button>
+    </div>
+    <div class="food-card">
+      <img src="./pista.jpg" />
+      <h3>Pista Ice cream</h3>
+      <p>₹49</p>
+      <button onclick="addToCart('Pista Icecream',49)">Add to Cart</button>
+    </div>
+    <div class="food-card">
+      <img src="./rainbow ice cream.jpg" />
+      <h3>Rainbow Icecream</h3>
+      <p>₹89</p>
+      <button onclick="addToCart('Rainbow Icecream',89)">Add to Cart</button>
+    </div>
+    <div class="food-card">
+      <img src="./stroberry.jpg" />
+      <h3>strawberry Icecream</h3>
+      <p>₹49</p>
+      <button onclick="addToCart('strawberry Icecream',49)">Add to Cart</button>
+    </div>
+    <div class="food-card">
+      <img src="./chocolate ice cream.jpg" />
+      <h3>Chocolate Icecream</h3>
+      <p>₹59</p>
+      <button onclick="addToCart('chocolate',59)">Add to Cart</button>
+    </div>
+  </div>
+
+  <div class="cart">
+    <h2>🛒 Cart</h2>
+    <ul id="cartItems"></ul>
+    <div class="total">Total: ₹<span id="total">0</span></div>
+  </div>
+
+</div>
+
+<script>
+  let total = 0;
+  const cartItems = document.getElementById("cartItems");
+  const totalDisplay = document.getElementById("total");
+
+  function addToCart(item, price) {
+    const li = document.createElement("li");
+    li.innerHTML = `<span>${item}</span><span>₹${price}</span>`;
+    cartItems.appendChild(li);
+
+    total += price;
+    totalDisplay.innerText = total;
+  }
+</script>
+
+</body>
+</html>
